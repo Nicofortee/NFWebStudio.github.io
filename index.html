@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NF Web Studio | Experiencias Digitales</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --turquesa: #00d2ff;
+            --violeta: #9d50bb;
+            --rosa: #ff00cc;
+            --bg-dark: #050510;
+            --glass: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        * { box-sizing: border-box; transition: all 0.3s ease; }
+
+        body {
+            margin: 0;
+            background-color: var(--bg-dark);
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* FONDO DINÁMICO */
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at 50% 50%, #1a1a40 0%, #050510 100%);
+        }
+
+        /* HEADER */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--glass-border);
+            position: sticky;
+            top: 20px;
+            margin: 0 20px;
+            border-radius: 20px;
+            z-index: 1000;
+        }
+
+        .brand { display: flex; align-items: center; gap: 15px; }
+        .brand img { height: 45px; filter: drop-shadow(0 0 10px var(--turquesa)); }
+        .brand span { 
+            font-family: 'Orbitron', sans-serif; 
+            font-weight: bold; 
+            background: linear-gradient(to right, var(--turquesa), var(--rosa));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 1.5rem;
+        }
+
+        /* MENÚ NAV */
+        .burger { font-size: 1.5rem; color: var(--turquesa); cursor: pointer; }
+        .nav-links {
+            position: absolute;
+            top: 100%; right: 0;
+            background: rgba(10, 10, 30, 0.95);
+            width: 250px;
+            border-radius: 15px;
+            display: none;
+            flex-direction: column;
+            padding: 20px;
+            border: 1px solid var(--violeta);
+        }
+        .nav-links.active { display: flex; }
+        .nav-links a { color: white; text-decoration: none; padding: 15px; border-bottom: 1px solid var(--glass-border); }
+        .nav-links a:hover { color: var(--turquesa); padding-left: 25px; }
+
+        /* SECCIONES */
+        section { padding: 80px 5%; scroll-margin-top: 120px; }
+
+        .hero { text-align: center; padding: 120px 5% 60px; }
+        .hero h1 { font-family: 'Orbitron'; font-size: 3.5rem; margin: 0; }
+        .hero p { color: var(--turquesa); letter-spacing: 2px; }
+
+        .section-title {
+            text-align: center;
+            font-family: 'Orbitron';
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+        }
+
+        /* CATÁLOGO */
+        .catalog-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .web-card {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            padding: 20px;
+            backdrop-filter: blur(10px);
+            cursor: pointer;
+        }
+
+        .web-card:hover {
+            border-color: var(--turquesa);
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 210, 255, 0.2);
+        }
+
+        .web-card img { width: 100%; border-radius: 20px; margin-bottom: 15px; }
+
+        /* INFORMACIÓN (GLASS CARD) */
+        .info-card {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            padding: 40px;
+            border-radius: 40px;
+            backdrop-filter: blur(15px);
+            max-width: 900px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        /* BOTONES DE CONTACTO */
+        .contact-grid {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        /* MODAL */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(20px);
+            z-index: 2000;
+            justify-content: center; align-items: center;
+        }
+
+        .modal-content {
+            background: linear-gradient(145deg, #101025, #050510);
+            width: 90%; max-width: 900px;
+            border-radius: 40px;
+            padding: 40px;
+            border: 1px solid var(--violeta);
+            position: relative;
+        }
+
+        .close-btn { position: absolute; top: 25px; right: 25px; font-size: 2rem; cursor: pointer; color: var(--rosa); }
+
+        .btn-ws {
+            background: linear-gradient(45deg, var(--turquesa), var(--violeta));
+            color: white; padding: 15px 35px; border-radius: 50px;
+            text-decoration: none; font-weight: bold; display: inline-flex; align-items: center; gap: 10px;
+        }
+
+        .social-fixed {
+            position: fixed; bottom: 30px; left: 30px;
+            display: flex; flex-direction: column; gap: 15px; z-index: 100;
+        }
+        .social-fixed a {
+            width: 55px; height: 55px; border-radius: 50%;
+            display: flex; justify-content: center; align-items: center;
+            color: white; font-size: 1.5rem; text-decoration: none;
+            background: var(--glass); border: 1px solid var(--glass-border);
+            backdrop-filter: blur(10px);
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="particles-js"></div>
+
+    <header>
+        <div class="brand">
+            <img src="Logo3.png" alt="Logo NF">
+            <span>NF WEB STUDIO</span>
+        </div>
+        <div class="burger" onclick="toggleMenu()">
+            <i class="fas fa-th-large"></i>
+        </div>
+        <div class="nav-links" id="navLinks">
+            <a href="#proyectos" onclick="toggleMenu()">Proyectos</a>
+            <a href="#informacion" onclick="toggleMenu()">Información</a>
+            <a href="#contacto" onclick="toggleMenu()">Contacto</a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <p>CRAFTING TOMORROW'S DIGITAL EXPERIENCES</p>
+        <h1>Diseño Web de <span style="color: var(--rosa);">Élite</span></h1>
+    </section>
+
+    <section id="proyectos">
+        <h2 class="section-title">Nuestros <span style="color: var(--turquesa);">Proyectos</span></h2>
+        <div class="catalog-container">
+            <div class="web-card" onclick="openDetails('Fotografias', 'Sistema de fotos integrado con diseño nocturno y ultra rápido, colores negro y blanco para mas elegancia', 'Video3.mkv')">
+                <img src="Fotografia.png" alt="Web">
+                <h3 style="color: var(--turquesa);">Fotografias</h3>
+                <p>Perfecta para fotógrafos.</p>
+            </div>
+
+            <div class="web-card" onclick="openDetails('Restaurante', 'Diseño sutil con integración de catálogo y efectos de scroll.', 'Video1.mkv')">
+                <img src="Comida (1).png" alt="Web">
+                <h3 style="color: var(--rosa);">Restaurante</h3>
+                <p>Carta de Restaurante.</p>
+            </div>
+            
+            <div class="web-card" onclick="openDetails('Tecnología', 'Tienda online con productos tecnologicos y diseño minimalista.', 'Video2.mkv')">
+                <img src="Techno.png" alt="Web">
+                <h3 style="color: var(--violeta);">Tecnología</h3>
+                <p>Venta de productos.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="informacion">
+        <h2 class="section-title">¿Quiénes <span style="color: var(--rosa);">Somos?</span></h2>
+        <div class="info-card">
+            <p style="font-size: 1.2rem; color: var(--turquesa); font-weight: 600;">En NF Web Studio, transformamos ideas en realidades digitales de alto impacto.</p>
+            <p>Somos un equipo apasionado por la tecnología y el diseño vanguardista. Nos especializamos en crear sitios web que no solo se ven increíbles, sino que están optimizados para el rendimiento y la conversión.</p>
+            <p><strong>¿Qué hacemos?</strong> Desde landing pages para startups hasta complejos sistemas de e-commerce y plataformas de streaming. Utilizamos las últimas tecnologías en desarrollo para asegurar que tu marca destaque en un mundo digital saturado.</p>
+        </div>
+    </section>
+
+    <section id="contacto">
+        <h2 class="section-title">Inicia tu <span style="color: var(--turquesa);">Proyecto</span></h2>
+        <p style="text-align: center; margin-bottom: 40px;">¿Listo para llevar tu marca al siguiente nivel? Contáctanos por cualquiera de nuestros canales:</p>
+        
+        <div class="contact-grid">
+            <a href="https://wa.me/5492214287674" class="btn-ws">
+                <i class="fab fa-whatsapp"></i> WHATSAPP
+            </a>
+            <a href="nfwebstudioar@gmail.com" class="btn-ws" style="background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);">
+                <i class="far fa-envelope"></i> EMAIL
+            </a>
+            <a href="https://instagram.com/tu_perfil" class="btn-ws" style="background: var(--violeta);">
+                <i class="fab fa-instagram"></i> INSTAGRAM
+            </a>
+        </div>
+    </section>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h2 id="mTitle" style="font-family: Orbitron; color: var(--turquesa);">Nombre Web</h2>
+            <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+                <div style="flex: 1; min-width: 300px;">
+                    <video id="mVideo" controls muted loop style="width: 100%; border-radius: 20px; border: 2px solid var(--turquesa);">
+                        Tu navegador no soporta videos.
+                    </video>
+                </div>
+                <div style="flex: 1; min-width: 300px;">
+                    <h3>Ficha Técnica</h3>
+                    <p id="mDesc">Cargando info...</p>
+                    <ul style="color: #ccc; padding-left: 20px;">
+                        <li>Carga Ultra Rápida</li>
+                        <li>SEO Avanzado</li>
+                        <li>Diseño 100% Mobile Friendly</li>
+                    </ul>
+                    <a href="#" id="btnWs" class="btn-ws">
+                        <i class="fab fa-whatsapp"></i> CONSULTAR PRECIO
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        // Partículas
+        particlesJS("particles-js", {
+            "particles": {
+                "number": { "value": 80 },
+                "color": { "value": ["#00d2ff", "#9d50bb", "#ff00cc"] },
+                "shape": { "type": "circle" },
+                "opacity": { "value": 0.5 },
+                "size": { "value": 3 },
+                "line_linked": { "enable": true, "distance": 150, "color": "#9d50bb", "opacity": 0.2, "width": 1 },
+                "move": { "enable": true, "speed": 2 }
+            }
+        });
+
+        // Menú
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        // Modal DINÁMICO
+        function openDetails(titulo, desc, videoUrl) {
+            // Asignar textos
+            document.getElementById('mTitle').innerText = titulo;
+            document.getElementById('mDesc').innerText = desc;
+            
+            // Asignar el video correspondiente
+            const video = document.getElementById('mVideo');
+            video.src = videoUrl; 
+            
+            // Asignar link de WhatsApp
+           // Busca esta línea dentro de la función openDetails:
+document.getElementById('btnWs').href = "https://wa.me/5492214287674?text=" + encodeURIComponent("Hola! Me interesa el proyecto sobre: " + titulo);
+            
+            // Mostrar modal y reproducir
+            document.getElementById('modal').style.display = 'flex';
+            video.play();
+        }
+
+        function closeModal() {
+            const video = document.getElementById('mVideo');
+            video.pause(); // Detiene el video
+            video.src = ""; // Limpia la fuente para liberar memoria
+            document.getElementById('modal').style.display = 'none';
+        }
+
+        // Cerrar modal al hacer clic fuera
+        window.onclick = function(event) {
+            if (event.target == document.getElementById('modal')) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>
